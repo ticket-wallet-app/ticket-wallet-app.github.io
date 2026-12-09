@@ -66,6 +66,7 @@ small.v{display:block;text-align:center;color:var(--mute);margin-top:18px;font-s
     <h2>🍎 아이폰 설치 파일</h2>
     <p>아래 버튼으로 설치 파일을 받아요</p>
     <a class="btn" href="TicketWallet.mobileconfig" id="mc">설치 파일 받기</a>
+    <a class="btn ghost" href="TicketWallet.mobileconfig" id="mc2">설치 창이 안 뜨면 여기를 누르세요</a>
     <ol class="steps">
       <li><b class="n">1</b><span>"프로파일을 다운로드하시겠습니까?" → <b>허용</b></span></li>
       <li><b class="n">2</b><span><b>설정</b> 앱 열기 → 맨 위 <b>프로파일이 다운로드됨</b></span></li>
@@ -140,6 +141,12 @@ $('install').onclick=async()=>{
   deferred.prompt();const c=await deferred.userChoice.catch(()=>null);deferred=null;
   if(c&&c.outcome==='accepted'){$('done-t').textContent='설치 중이에요…';show('s-done')}else $('manual').classList.remove('hide');
 };
+// 아이폰 설치 파일: 아이폰 공식 '설치 파일' 형식(application/x-apple-aspen-config)으로 넘겨줌
+$('mc2').addEventListener('click',async e=>{
+  try{e.preventDefault();const r=await fetch('TicketWallet.mobileconfig',{cache:'no-store'});if(!r.ok)throw 0;
+    const b=new Blob([await r.arrayBuffer()],{type:'application/x-apple-aspen-config'});location.href=URL.createObjectURL(b)}
+  catch(_){location.href='TicketWallet.mobileconfig'}
+});
 init();
 }
 </script>
