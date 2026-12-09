@@ -1,5 +1,5 @@
 // 티켓 지갑 오프라인 저장: 앱 화면 파일을 폰에 보관해 인터넷 없이도 열림
-const V='tw-v1.5.1';
+const V='tw-v1.5.2';
 const FILES=['./','index.html','install.html','pdf.min.js','pdf.worker.min.js','jsQR.js','cmaps.js','qrgen.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

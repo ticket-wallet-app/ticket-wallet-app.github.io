@@ -51,7 +51,7 @@ button{cursor:pointer}
 <div class="wrap">
 <header class="top">
   <h1>티켓 지갑</h1>
-  <span class="ver" id="ver">v1.5.1</span>
+  <span class="ver" id="ver">v1.5.2</span>
   <button class="ibtn" id="famBtn" aria-label="가족 편집">가족</button>
 </header>
 <nav class="crumb" id="crumb" aria-label="위치"></nav>
@@ -156,7 +156,7 @@ button{cursor:pointer}
 <script src="qrgen.js"></script>
 <script>
 {
-const VER='v1.5.1';
+const VER='v1.5.2';
 const PAST_DAYS=3; // 이용일 + 3일째부터 흐리게 (예: 3/1 티켓 → 3/4부터)
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
