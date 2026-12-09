@@ -51,7 +51,7 @@ button{cursor:pointer}
 <div class="wrap">
 <header class="top">
   <h1>티켓 지갑</h1>
-  <span class="ver" id="ver">v1.5.0</span>
+  <span class="ver" id="ver">v1.5.1</span>
   <button class="ibtn" id="famBtn" aria-label="가족 편집">가족</button>
 </header>
 <nav class="crumb" id="crumb" aria-label="위치"></nav>
@@ -156,7 +156,7 @@ button{cursor:pointer}
 <script src="qrgen.js"></script>
 <script>
 {
-const VER='v1.5.0';
+const VER='v1.5.1';
 const PAST_DAYS=3; // 이용일 + 3일째부터 흐리게 (예: 3/1 티켓 → 3/4부터)
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -469,7 +469,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 {const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  let hid=false;try{hid=localStorage.getItem('tw-a2hs-hide')==='1'}catch(e){}
  if(!standalone&&!hid&&(location.protocol==='https:'||location.hostname==='localhost')){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  const b=document.createElement('div');b.className='a2hs';b.innerHTML=ios?'<b>홈 화면에 추가하면 앱처럼 써요</b><span>아래 공유 버튼 <b>⬆</b> → <b>홈 화면에 추가</b></span>':'<b>홈 화면에 추가하면 앱처럼 써요</b><span>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> (또는 앱 설치)</span>';
+  const b=document.createElement('div');b.className='a2hs';b.innerHTML='<b>📲 앱으로 설치하면 더 편해요</b><span>홈 화면 아이콘으로 바로 열려요 · <a href="install.html" style="color:inherit;font-weight:700">설치하기 →</a></span>';
   b.insertAdjacentHTML('beforeend','<button aria-label="닫기">✕</button>');b.querySelector('button').onclick=()=>{b.remove();try{localStorage.setItem('tw-a2hs-hide','1')}catch(e){}};document.body.appendChild(b)}}
 }
 </script>
